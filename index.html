@@ -3,50 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Felipe Santos</title>
+  <title>Felipe Santos — Plano de Desenvolvimento Individual</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root { --transition: 0.35s cubic-bezier(.4,0,.2,1); }
 
+    /* ESCURO: preto + azul claro */
     [data-theme="dark"] {
-      --bg: #0a0a0f;
-      --surface: #12121a;
-      --border: rgba(255,255,255,0.07);
-      --border-hover: rgba(124,106,255,0.45);
-      --accent: #7c6aff;
-      --accent2: #ff6a9b;
-      --text: #f0eeff;
-      --muted: #6b6a80;
-      --glow: rgba(124,106,255,0.13);
+      --bg: #050508;
+      --surface: #0d0f16;
+      --surface2: #12151f;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(96,165,250,0.5);
+      --accent: #60a5fa;      /* azul claro */
+      --accent2: #93c5fd;
+      --text: #eef2ff;
+      --muted: #7b829a;
+      --glow: rgba(96,165,250,0.12);
+      --chip-bg: rgba(96,165,250,0.12);
       --toggle-bg: rgba(255,255,255,0.07);
-      --shadow: 0 8px 32px rgba(124,106,255,0.18);
+      --shadow: 0 8px 32px rgba(96,165,250,0.15);
+      --nav-bg: rgba(5,5,8,0.8);
     }
 
+    /* CLARO: branco + azul escuro */
     [data-theme="light"] {
-      --bg: #f4f3ff;
+      --bg: #fbfcff;
       --surface: #ffffff;
-      --border: rgba(0,0,0,0.07);
-      --border-hover: rgba(107,88,240,0.45);
-      --accent: #6b58f0;
-      --accent2: #f0527e;
-      --text: #1a1828;
-      --muted: #8884a8;
-      --glow: rgba(107,88,240,0.1);
-      --toggle-bg: rgba(0,0,0,0.06);
-      --shadow: 0 8px 32px rgba(107,88,240,0.12);
+      --surface2: #f1f5fd;
+      --border: rgba(15,40,100,0.1);
+      --border-hover: rgba(30,64,175,0.45);
+      --accent: #1e40af;      /* azul escuro */
+      --accent2: #1d4ed8;
+      --text: #0f1b3d;
+      --muted: #5e6a8a;
+      --glow: rgba(30,64,175,0.08);
+      --chip-bg: rgba(30,64,175,0.08);
+      --toggle-bg: rgba(15,40,100,0.06);
+      --shadow: 0 8px 32px rgba(30,64,175,0.12);
+      --nav-bg: rgba(251,252,255,0.85);
     }
 
-    html, body {
+    html { scroll-behavior: smooth; }
+
+    body {
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: 'Syne', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem 1rem;
       transition: background var(--transition), color var(--transition);
     }
 
@@ -63,327 +69,509 @@
     body::after {
       content: '';
       position: fixed;
-      top: -20%;
-      left: 50%;
+      top: -25%;
+      left: 55%;
       transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
+      width: 700px;
+      height: 700px;
       background: radial-gradient(ellipse, var(--glow) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       transition: background var(--transition);
     }
 
-    /* Toggle pill */
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.8rem 1.2rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .nav-brand span { color: var(--accent); }
+
+    .nav a {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 50px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--chip-bg); }
+    .nav a.active { color: #fff; background: var(--accent); }
+    [data-theme="dark"] .nav a.active { color: #050508; }
+
+    /* Toggle */
     .theme-toggle {
-      position: fixed;
-      top: 1.2rem;
-      right: 1.2rem;
-      z-index: 10;
-      width: 72px;
-      height: 36px;
+      width: 62px;
+      height: 30px;
+      min-width: 62px;
       border-radius: 50px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--toggle-bg);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6px;
+      padding: 0 5px;
+      position: relative;
       transition: border-color var(--transition), background var(--transition);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       user-select: none;
-      position: fixed;
+      margin-left: 0.5rem;
     }
-
     .theme-toggle:hover { border-color: var(--border-hover); }
-    .theme-toggle:active .toggle-thumb { transform: scale(0.88); }
-
-    .toggle-emoji {
-      font-size: 0.9rem;
-      line-height: 1;
-      z-index: 1;
-      pointer-events: none;
-    }
-
+    .toggle-emoji { font-size: 0.75rem; line-height: 1; z-index: 1; pointer-events: none; }
     .toggle-thumb {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
-      transition: left var(--transition), transform 0.15s ease;
+      transition: left var(--transition);
       left: 4px;
-      box-shadow: 0 2px 8px rgba(124,106,255,0.35);
+      box-shadow: 0 2px 8px var(--glow);
     }
+    [data-theme="light"] .toggle-thumb { left: 34px; }
 
-    [data-theme="light"] .toggle-thumb {
-      left: 38px;
-    }
-
-    /* Container */
-    .container {
+    /* ===== LAYOUT ===== */
+    .page {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-      animation: fadeUp 0.7s ease both;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .tag {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.2rem;
     }
 
-    /* Avatar */
-    .avatar-wrap {
-      position: relative;
-      width: 90px;
-      height: 90px;
+    /* ===== HERO ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 3rem 0 4rem;
     }
 
-    .avatar-ring {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: conic-gradient(var(--accent), var(--accent2), var(--accent));
-      animation: spin 4s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .avatar-inner {
-      position: absolute;
-      inset: 3px;
-      border-radius: 50%;
-      background: var(--bg);
-      overflow: hidden;
-      transition: background var(--transition);
-    }
-
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 50%;
-      display: block;
-    }
-
-    /* Header */
-    .header {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      animation: fadeUp 0.7s 0.1s ease both;
-    }
-
-    .name {
-      font-size: 2rem;
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1;
+      line-height: 1.08;
+      margin-bottom: 0.8rem;
     }
-
-    .name span {
+    .hero h1 span {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .bio {
+    .hero .role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .stack {
       font-family: 'Fira Code', monospace;
       font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero .bio {
       color: var(--muted);
-      letter-spacing: 0.02em;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 46ch;
+      margin-bottom: 1.6rem;
       transition: color var(--transition);
     }
 
-    .bio::before { content: '> '; color: var(--accent); }
+    .hero-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
 
-    /* Status */
-    .status {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+    [data-theme="dark"] .btn-primary { color: #050508; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--border-hover); }
+
+    /* Card de perfil */
+    .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 50px;
-      padding: 0.3rem 0.85rem;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
-      transition: background var(--transition), border-color var(--transition), color var(--transition);
-      animation: fadeUp 0.7s 0.15s ease both;
+      border-radius: 20px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border-color var(--transition);
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
+    .profile-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+
+    .avatar-wrap { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
+    .avatar-ring {
+      position: absolute;
+      inset: -3px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 6px #4ade80;
-      animation: pulse 2s ease infinite;
+      background: conic-gradient(var(--accent), var(--accent2), var(--accent));
+      animation: spin 4s linear infinite;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.85); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-inner {
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--bg);
+      overflow: hidden;
     }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-    /* Links */
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      width: 100%;
-    }
+    .profile-name { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
+    .profile-role { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
 
-    .link-item {
+    .profile-info { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.2rem; }
+    .profile-info div {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
+      gap: 0.5rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .profile-info svg { flex-shrink: 0; stroke: var(--accent); }
+
+    .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .counter {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+      transition: background var(--transition);
+    }
+    .counter-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .counter-value { font-weight: 800; font-size: 1.15rem; }
+    .counter-value small { font-size: 0.6rem; color: var(--muted); font-weight: 400; }
+
+    .profile-updated {
+      margin-top: 1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* ===== SEÇÕES ===== */
+    section { padding: 3rem 0; border-top: 1px solid var(--border); }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.6rem;
+    }
+    h2::before { content: '# '; color: var(--accent); font-family: 'Fira Code', monospace; }
+
+    .section-text { color: var(--muted); line-height: 1.7; font-size: 0.92rem; max-width: 65ch; }
+
+    /* Metas */
+    .metas { display: flex; flex-direction: column; gap: 0.8rem; }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background var(--transition), color var(--transition);
-      animation: fadeUp 0.7s ease both;
-      position: relative;
-      overflow: hidden;
+      padding: 0.9rem 1.1rem;
+      transition: border-color 0.2s ease, background var(--transition);
     }
-
-    .link-item::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(124,106,255,0.06), rgba(255,106,155,0.04));
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .link-item:hover { transform: translateY(-2px) scale(1.01); border-color: var(--border-hover); box-shadow: var(--shadow); }
-    .link-item:hover::before { opacity: 1; }
-    .link-item:active { transform: scale(0.98); }
-    .link-item:nth-child(1) { animation-delay: 0.2s; }
-    .link-item:nth-child(2) { animation-delay: 0.3s; }
-    .link-item:nth-child(3) { animation-delay: 0.4s; }
-
-    .link-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .meta-item:hover { border-color: var(--border-hover); }
+    .meta-check {
+      width: 22px; height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--muted);
       flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
     }
+    .meta-item.done .meta-check {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      color: #fff;
+    }
+    [data-theme="dark"] .meta-item.done .meta-check { color: #050508; }
+    .meta-item.done .meta-text { text-decoration: line-through; opacity: 0.55; }
+    .meta-text { font-size: 0.88rem; font-weight: 600; }
+    .meta-prazo { margin-left: auto; font-family: 'Fira Code', monospace; font-size: 0.65rem; color: var(--muted); white-space: nowrap; }
 
-    .icon-github  { background: rgba(180,180,200,0.1); }
-    .icon-linkedin{ background: rgba(10,102,194,0.15); }
-    .icon-cv      { background: rgba(124,106,255,0.15); }
-
-    .link-text { flex: 1; }
-
-    .link-label {
-      font-size: 0.7rem;
+    /* Skills */
+    .skills { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .skill {
       font-family: 'Fira Code', monospace;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.15rem;
-      transition: color var(--transition);
+      font-size: 0.75rem;
+      color: var(--text);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.45rem 1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
+    .skill:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .skill b { color: var(--accent); font-weight: 500; }
 
-    .link-title { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; }
-
-    .link-arrow {
-      color: var(--muted);
-      font-size: 1.1rem;
-      transition: transform 0.2s ease, color 0.2s ease;
+    /* Eventos / cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background var(--transition);
     }
-    .link-item:hover .link-arrow { transform: translateX(4px); color: var(--accent); }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: var(--shadow); }
+    .card-date { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .card-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.55; }
 
     /* Footer */
     .footer {
+      text-align: center;
+      padding: 2rem 0 0;
+      border-top: 1px solid var(--border);
       font-family: 'Fira Code', monospace;
       font-size: 0.68rem;
       color: var(--muted);
-      opacity: 0.45;
-      animation: fadeUp 0.7s 0.6s ease both;
-      transition: color var(--transition);
+      opacity: 0.55;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0 3rem; }
+      .nav-brand { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">
-    <span class="toggle-emoji">🌙</span>
-    <div class="toggle-thumb"></div>
-    <span class="toggle-emoji">☀️</span>
-  </button>
+  <nav class="nav">
+    <div class="nav-brand">Felipe<span>.dev</span></div>
+    <a href="#sobre" class="active">Sobre</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#metas">Metas</a>
+    <a href="#skills">Skills</a>
+    <a href="#eventos">Eventos</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">
+      <span class="toggle-emoji">🌙</span>
+      <div class="toggle-thumb"></div>
+      <span class="toggle-emoji">☀️</span>
+    </button>
+  </nav>
 
-  <div class="container">
+  <div class="page">
 
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <div class="avatar-inner">
-        <img src="img/foto.jpg" alt="Felipe Santos" />
+    <!-- ===== HERO / SOBRE ===== -->
+    <header class="hero" id="sobre">
+      <div>
+        <span class="tag">✦ Plano de Desenvolvimento Individual</span>
+        <h1>Olá, eu sou <span>Felipe Santos</span></h1>
+        <p class="role">Engenheiro de Software</p>
+        <!-- PERSONALIZE: sua stack principal -->
+        <p class="stack">JavaScript | HTML/CSS | Node.js | SQL</p>
+        <!-- PERSONALIZE: sua bio -->
+        <p class="bio">
+          Sou apaixonado por tecnologia e construção de sistemas robustos.
+          Atualmente foco meus estudos em desenvolvimento web e boas práticas
+          de engenharia, buscando evoluir como desenvolvedor e contribuir com
+          soluções de impacto real.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/felipe-santos-dev" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/felipe-santos0704" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="curriculo.pdf" target="_blank">📄 Currículo</a>
+        </div>
       </div>
-    </div>
 
-    <div class="header">
-      <h1 class="name">Felipe <span>Santos</span></h1>
-      <p class="bio">Engenheiro de Software</p>
-    </div>
+      <!-- Card de perfil -->
+      <aside class="profile-card">
+        <div class="profile-top">
+          <div class="avatar-wrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><img src="img/foto.jpg" alt="Felipe Santos" /></div>
+          </div>
+          <div>
+            <div class="profile-name">Felipe Santos</div>
+            <div class="profile-role">Engenheiro de Software</div>
+          </div>
+        </div>
+        <div class="profile-info">
+          <!-- PERSONALIZE: empresa, área e período -->
+          <div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/></svg>
+            Sua empresa aqui
+          </div>
+          <div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Desenvolvimento de Software
+          </div>
+          <div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="periodo">jan. de 2026 — jan. de 2027</span>
+          </div>
+        </div>
+        <div class="counters">
+          <div class="counter">
+            <div class="counter-label">Tempo decorrido</div>
+            <div class="counter-value" id="tempo-decorrido">—</div>
+          </div>
+          <div class="counter">
+            <div class="counter-label">Tempo restante</div>
+            <div class="counter-value" id="tempo-restante">—</div>
+          </div>
+        </div>
+        <div class="profile-updated" id="atualizacao">Última atualização: —</div>
+      </aside>
+    </header>
 
-    <div class="links">
-      <a href="https://github.com/felipe-santos-dev" target="_blank" class="link-item">
-        <div class="link-icon icon-github">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </div>
-        <div class="link-text">
-          <div class="link-label">código</div>
-          <div class="link-title">GitHub</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
+    <!-- ===== OBJETIVO ===== -->
+    <section id="objetivo">
+      <h2>Objetivo</h2>
+      <!-- PERSONALIZE: seu objetivo de desenvolvimento -->
+      <p class="section-text">
+        Evoluir como Engenheiro de Software, dominando o desenvolvimento
+        full-stack e as boas práticas de arquitetura, para entregar soluções
+        de qualidade e crescer para posições de maior responsabilidade técnica.
+      </p>
+    </section>
 
-      <a href="https://linkedin.com/in/felipe-santos0704" target="_blank" class="link-item">
-        <div class="link-icon icon-linkedin">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    <!-- ===== METAS ===== -->
+    <section id="metas">
+      <h2>Metas</h2>
+      <div class="metas">
+        <!-- PERSONALIZE: adicione class="done" nas metas concluídas -->
+        <div class="meta-item done">
+          <div class="meta-check">✓</div>
+          <div class="meta-text">Publicar o portfólio pessoal</div>
+          <div class="meta-prazo">jul/2026</div>
         </div>
-        <div class="link-text">
-          <div class="link-label">rede profissional</div>
-          <div class="link-title">LinkedIn</div>
+        <div class="meta-item">
+          <div class="meta-check"></div>
+          <div class="meta-text">Concluir um projeto full-stack completo</div>
+          <div class="meta-prazo">out/2026</div>
         </div>
-        <span class="link-arrow">→</span>
-      </a>
+        <div class="meta-item">
+          <div class="meta-check"></div>
+          <div class="meta-text">Obter uma certificação técnica</div>
+          <div class="meta-prazo">dez/2026</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-check"></div>
+          <div class="meta-text">Contribuir com um projeto open source</div>
+          <div class="meta-prazo">mar/2027</div>
+        </div>
+      </div>
+    </section>
 
-      <a href="curriculo.pdf" target="_blank" class="link-item">
-        <div class="link-icon icon-cv">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c6aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
-        <div class="link-text">
-          <div class="link-label">experiência</div>
-          <div class="link-title">Currículo</div>
-        </div>
-        <span class="link-arrow">→</span>
-      </a>
-    </div>
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <!-- PERSONALIZE: suas tecnologias -->
+        <span class="skill">JavaScript <b>●●●○</b></span>
+        <span class="skill">HTML/CSS <b>●●●●</b></span>
+        <span class="skill">Node.js <b>●●○○</b></span>
+        <span class="skill">SQL <b>●●○○</b></span>
+        <span class="skill">Git/GitHub <b>●●●○</b></span>
+        <span class="skill">Python <b>●●○○</b></span>
+      </div>
+    </section>
 
+    <!-- ===== EVENTOS ===== -->
+    <section id="eventos">
+      <h2>Eventos e Participações</h2>
+      <div class="cards">
+        <!-- PERSONALIZE: eventos, cursos, palestras -->
+        <div class="card">
+          <div class="card-date">2026</div>
+          <div class="card-title">Nome do evento</div>
+          <div class="card-desc">Descreva aqui sua participação: palestra, workshop, hackathon, meetup...</div>
+        </div>
+        <div class="card">
+          <div class="card-date">2026</div>
+          <div class="card-title">Curso ou certificação</div>
+          <div class="card-desc">Descreva o curso concluído e o que você aprendeu com ele.</div>
+        </div>
+        <div class="card">
+          <div class="card-date">2026</div>
+          <div class="card-title">Projeto em destaque</div>
+          <div class="card-desc">Um projeto pessoal ou profissional que mereça destaque no seu PDI.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 Felipe Santos — feito com HTML, CSS e ☕</footer>
   </div>
 
   <script>
+    /* ===== TEMA ===== */
     const saved = localStorage.getItem('theme') || 'dark';
     applyTheme(saved);
 
@@ -397,6 +585,41 @@
       localStorage.setItem('theme', next);
       applyTheme(next);
     }
+
+    /* ===== CONTADORES DO PDI =====
+       PERSONALIZE: datas de início e fim do seu plano */
+    const inicioPDI = new Date(2026, 0, 1);  // ano, mês (0 = janeiro), dia
+    const fimPDI    = new Date(2027, 0, 1);
+
+    function formatMeses(ms) {
+      const dias = Math.max(0, Math.floor(ms / 86400000));
+      const anos = Math.floor(dias / 365);
+      const meses = Math.floor((dias % 365) / 30);
+      const d = Math.floor((dias % 365) % 30);
+      return `${anos}<small>a</small> ${meses}<small>m</small> ${d}<small>d</small>`;
+    }
+
+    const agora = new Date();
+    document.getElementById('tempo-decorrido').innerHTML = formatMeses(agora - inicioPDI);
+    document.getElementById('tempo-restante').innerHTML  = formatMeses(fimPDI - agora);
+
+    const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    document.getElementById('periodo').textContent =
+      new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' }).format(inicioPDI) + ' — ' +
+      new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' }).format(fimPDI);
+    document.getElementById('atualizacao').textContent = 'Última atualização: ' + fmt.format(new Date(document.lastModified));
+
+    /* ===== NAV ATIVA AO ROLAR ===== */
+    const sections = document.querySelectorAll('section, header.hero');
+    const navLinks = document.querySelectorAll('.nav a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => observer.observe(s));
   </script>
 </body>
 </html>
