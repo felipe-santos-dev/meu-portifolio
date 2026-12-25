@@ -26,7 +26,8 @@ const allProjects: Project[] = [
     imageAlt: 'Tela do PaperTwin com a máquina de papel em 3D, dividida por seções',
     links: {
       code: 'https://github.com/felipe-santos-dev/PaperTwin',
-      demo: 'https://felipe-santos-dev.github.io/PaperTwin/',
+      // Abre direto na cena 3D, que não depende da API estar no ar.
+      demo: 'https://felipe-santos-dev.github.io/PaperTwin/#maquina',
     },
     caseStudy: {
       overview:

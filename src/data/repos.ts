@@ -15,7 +15,7 @@ export const repos: Repo[] = [
     tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Three.js'],
     status: 'Em desenvolvimento',
     code: 'https://github.com/felipe-santos-dev/PaperTwin',
-    demo: 'https://felipe-santos-dev.github.io/PaperTwin/',
+    demo: 'https://felipe-santos-dev.github.io/PaperTwin/#maquina',
   },
   {
     name: 'ElevOS',
