@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
-import { navItems, site } from '@/data/site';
+import { isPlaceholder, navItems, site } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { cn } from '@/lib/cn';
 import { LinkButton } from './Button';
@@ -8,6 +8,7 @@ import { SocialLinks } from './SocialLinks';
 import { ThemeToggle } from './ThemeToggle';
 
 const sectionIds = navItems.map((item) => item.id);
+const hasResume = !isPlaceholder(site.resumePath);
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -81,16 +82,18 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <SocialLinks className="hidden sm:flex" />
           <ThemeToggle />
-          <LinkButton
-            size="sm"
-            href={site.resumePath}
-            download
-            className="hidden md:inline-flex"
-            aria-label="Baixar currículo em PDF"
-          >
-            <Download aria-hidden="true" className="h-4 w-4" />
-            Currículo
-          </LinkButton>
+          {hasResume && (
+            <LinkButton
+              size="sm"
+              href={site.resumePath}
+              download
+              className="hidden md:inline-flex"
+              aria-label="Baixar currículo em PDF"
+            >
+              <Download aria-hidden="true" className="h-4 w-4" />
+              Currículo
+            </LinkButton>
+          )}
 
           <button
             type="button"
@@ -131,10 +134,12 @@ export function Navbar() {
             </ul>
             <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
               <SocialLinks />
-              <LinkButton size="sm" href={site.resumePath} download>
-                <Download aria-hidden="true" className="h-4 w-4" />
-                Currículo
-              </LinkButton>
+              {hasResume && (
+                <LinkButton size="sm" href={site.resumePath} download>
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  Currículo
+                </LinkButton>
+              )}
             </div>
           </nav>
         </div>

@@ -47,7 +47,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
           Ver detalhes
         </Button>
 
-        {hasDemo ? (
+        {hasDemo && (
           <LinkButton
             size="sm"
             variant="outline"
@@ -59,14 +59,9 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             Ver projeto
           </LinkButton>
-        ) : (
-          <Button size="sm" variant="outline" disabled title="Link ainda não publicado">
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            Ver projeto
-          </Button>
         )}
 
-        {hasCode ? (
+        {hasCode && (
           <LinkButton
             size="sm"
             variant="outline"
@@ -78,11 +73,6 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
             <Code2 aria-hidden="true" className="h-4 w-4" />
             Ver código
           </LinkButton>
-        ) : (
-          <Button size="sm" variant="outline" disabled title="Repositório ainda não publicado">
-            <Code2 aria-hidden="true" className="h-4 w-4" />
-            Ver código
-          </Button>
         )}
       </div>
     </article>
