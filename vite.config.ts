@@ -9,8 +9,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  // Publicando em GitHub Pages dentro de um subdiretório, troque para '/nome-do-repositorio/'.
-  base: '/',
+  // O site vive em /meu-portifolio/ no GitHub Pages, não na raiz do domínio.
+  base: '/meu-portifolio/',
   build: {
     target: 'es2020',
   },

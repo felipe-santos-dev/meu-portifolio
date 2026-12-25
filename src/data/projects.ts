@@ -4,10 +4,162 @@ import type { Project } from '@/types';
    PROJETOS
    Para adicionar um projeto: copie um objeto inteiro, troque o "id" e
    preencha os campos. A ordem do array é a ordem exibida na página.
-   Textos que começam com "EDITAR:" aparecem destacados como pendência.
+   Projeto com "draft: true" fica guardado aqui, mas não aparece no site:
+   é o lugar de quem ainda tem texto "EDITAR:" ou não tem repositório público.
 ------------------------------------------------------------------------- */
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
+  {
+    id: 'papertwin',
+    name: 'PaperTwin',
+    summary:
+      'Gêmeo digital web de uma máquina de papel: mude uma variável do processo e veja o efeito percorrer a máquina até o papel na enroladeira.',
+    problem:
+      'Numa máquina de papel, o efeito de um ajuste aparece com atraso e várias seções adiante. Uma tela só com valores não mostra essa propagação.',
+    solution:
+      'Um simulador que roda no navegador, com malhas de controle, cena 3D navegável, alarmes e telas de manutenção ligados ao mesmo modelo da máquina.',
+    status: 'em-desenvolvimento',
+    categories: ['Node.js', 'Front-end', 'IIoT', 'Automação'],
+    tech: ['TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'React', 'Three.js', 'Vitest', 'Playwright', 'GitHub Actions'],
+    visual: 'navegador',
+    image: `${import.meta.env.BASE_URL}papertwin.jpg`,
+    imageAlt: 'Tela do PaperTwin com a máquina de papel em 3D, dividida por seções',
+    links: {
+      code: 'https://github.com/felipe-santos-dev/PaperTwin',
+      demo: 'https://felipe-santos-dev.github.io/PaperTwin/',
+    },
+    caseStudy: {
+      overview:
+        'Simulador e gêmeo digital de uma máquina de papel, em monorepo com o domínio compartilhado entre a API e a interface. Todos os dados são simulados: o projeto não se conecta a nenhuma máquina e o modelo ainda não foi validado contra uma máquina real.',
+      context:
+        'Projeto pessoal de estudo e portfólio, que parte da minha vivência com manutenção na indústria de papel.',
+      problem:
+        'Uma mudança de processo não aparece na hora: ela percorre a máquina com o atraso de cada seção, e as malhas de controle reagem no caminho. É difícil enxergar isso olhando valores isolados.',
+      objective:
+        'Mostrar como uma mudança se propaga até o papel na enroladeira, com o atraso de cada seção, a reação das malhas de controle e o tempo fora de especificação.',
+      solution:
+        'Um modelo de relações de primeira ordem com tempo morto (FOPDT) que roda no navegador, com malhas PI de gramatura e umidade final. Uma API em Node.js com PostgreSQL mantém a simulação contínua e a operação.',
+      features: [
+        'Cenários com várias mudanças, cada uma no seu instante',
+        'Modo objetivo: escolha um alvo e veja onde mexer, quanto e com que efeito colateral',
+        'Cena 3D navegável, gerada a partir do modelo da máquina',
+        'Alarmes, tendências e passagem de turno',
+        'Severidade de vibração dos mancais pela ISO 20816-3, com projeção da tendência',
+        'Histórico com relato por exceção e compressão por porta oscilante',
+      ],
+      flow: ['Setpoints e perturbações', 'Modelo FOPDT', 'Malhas PI', 'API e PostgreSQL', 'Interface 3D'],
+      role: 'Projeto individual: definição do problema, conhecimento do processo, decisões de arquitetura e revisão de cada fase do desenvolvimento.',
+      decisions: [
+        {
+          title: 'Regras do domínio em um pacote compartilhado',
+          detail:
+            'O modelo da máquina, o catálogo de variáveis e os motores de cálculo ficam em um só lugar e valem igual na API e na interface.',
+        },
+        {
+          title: 'Simulação no próprio navegador',
+          detail:
+            'Sessenta minutos simulados levam cerca de 3 ms, então a tela acompanha o controle deslizante sem depender da API.',
+        },
+        {
+          title: 'Todo valor declara a origem',
+          detail:
+            'Cada número do processo informa se veio de pesquisa, norma ou suposição, e um teste impede que uma medida entre sem origem.',
+        },
+      ],
+      challenges: [
+        {
+          challenge: 'O servidor da API pode dormir e interromper a simulação contínua.',
+          solution:
+            'A simulação usa grade de tempo absoluta e estado gravado. Ao acordar, a API calcula o período perdido, até quatro horas.',
+        },
+        {
+          challenge: 'O site precisa funcionar para quem abre o link mesmo sem a API no ar.',
+          solution:
+            'No build, a própria API gera respostas gravadas. Se ela não responder em quatro segundos, a interface usa esses arquivos.',
+        },
+      ],
+      results: [
+        'Demonstração pública que funciona sem servidor',
+        'Mais de 1.200 testes automatizados entre domínio, API e interface',
+        'Interface verificada em quatro larguras de tela',
+      ],
+      learnings: [],
+      nextSteps: [],
+    },
+  },
+
+  {
+    id: 'elevos',
+    name: 'ElevOS',
+    summary:
+      'Apoio ao diagnóstico de falhas em elevadores antigos, sem sensores: doze perguntas apontam a causa mais provável antes de o técnico sair.',
+    problem:
+      'Elevador antigo não tem sensor conectado. O que chega à central é um relato em texto livre, e o técnico vai até o prédio só para descobrir o que levar.',
+    solution:
+      'Um questionário de sim, não ou não sei alimenta um motor de pesos, que calcula a confiança de cada causa e sugere as peças.',
+    status: 'concluido',
+    categories: ['Front-end', 'Python', 'Acadêmico'],
+    tech: ['React', 'Vite', 'JavaScript', 'Python', 'Tailwind CSS', 'GitHub Actions'],
+    visual: 'formulario',
+    image: `${import.meta.env.BASE_URL}elevos.jpg`,
+    imageAlt: 'Tela do ElevOS no perfil da central, com indicadores e chamados recentes',
+    links: {
+      code: 'https://github.com/felipe-santos-dev/ElevOS',
+      demo: 'https://felipe-santos-dev.github.io/ElevOS/',
+    },
+    caseStudy: {
+      overview:
+        'Sistema criado pelo grupo GLYFFS no Challenge OTIS da FIAP. A versão publicada é o front-end completo, com dados de exemplo.',
+      context:
+        'Trabalho em grupo do segundo semestre de Engenharia de Software, com a OTIS como empresa parceira do desafio.',
+      problem:
+        'Sem sensor, quem avisa que algo deu errado é o síndico, com as palavras dele. O técnico vai ao prédio para descobrir o problema, volta para buscar a peça, e o elevador fica parado mais tempo.',
+      objective:
+        'Trocar o texto livre por respostas comparáveis e indicar a causa mais provável e as peças antes da visita.',
+      solution:
+        'Um motor determinístico cruza 12 perguntas com 6 falhas possíveis, com pesos de 0 a 3. Não usa inteligência artificial nem estatística: qualquer resultado pode ser refeito no papel.',
+      features: [
+        'Fluxos separados para síndico, central e técnico',
+        'Questionário que encerra antes quando uma causa atinge 80% de confiança',
+        'Explicação de quais respostas pesaram no diagnóstico',
+        'Ranking de risco dos elevadores, com filtros',
+        'Telas do técnico pensadas para o celular',
+      ],
+      flow: ['Questionário', 'Matriz de pesos', 'Confiança por causa', 'Peças sugeridas', 'Retorno do técnico'],
+      role: 'Projeto em grupo. Criei o protótipo da aplicação.',
+      decisions: [
+        {
+          title: 'Regra determinística em vez de IA',
+          detail:
+            'A conta é soma e subtração de pesos definidos pela equipe. Dá para explicar cada diagnóstico e conferir o resultado à mão.',
+        },
+        {
+          title: 'O "não" também conta',
+          detail:
+            'Negar um sintoma subtrai pontos das falhas que dependiam dele, o que permite eliminar hipóteses.',
+        },
+        {
+          title: 'O sistema pode dizer que não sabe',
+          detail:
+            'Abaixo de 40% de confiança, o resultado é classificado como incerto e a sugestão é levar o kit completo. Um palpite com cara de certeza manda o técnico com a peça errada.',
+        },
+      ],
+      challenges: [
+        {
+          challenge: 'O GitHub Pages serve só arquivos estáticos e não executa o motor em Python.',
+          solution:
+            'A mesma conta foi reproduzida em JavaScript para rodar nas telas e conferida número a número com a referência em Python.',
+        },
+      ],
+      results: [
+        'Aplicação publicada e navegável pelos três perfis',
+        'Motor em Python e em JavaScript com os mesmos resultados',
+      ],
+      learnings: [],
+      nextSteps: [],
+    },
+  },
+
   {
     id: 'vagaradar',
     name: 'VagaRadar',
@@ -21,6 +173,7 @@ export const projects: Project[] = [
     categories: ['Node.js', 'Automação'],
     tech: ['Node.js', 'JavaScript', 'GitHub Actions', 'Git', 'JSON', 'API Telegram'],
     visual: 'terminal',
+    draft: true,
     links: { code: 'INSERIR_LINK_DO_REPOSITORIO', demo: 'INSERIR_LINK_DA_DEMONSTRACAO' },
     caseStudy: {
       overview:
@@ -186,12 +339,12 @@ export const projects: Project[] = [
     categories: ['Automação', 'IIoT', 'Acadêmico', 'Front-end'],
     tech: ['CLP Siemens S7-1500', 'TIA Portal', 'IHM', 'ESP32', 'Sensores', 'JavaScript', 'HTML', 'CSS'],
     visual: 'fluxo-industrial',
-    links: { code: 'INSERIR_LINK_DO_REPOSITORIO', demo: 'INSERIR_LINK_DA_DEMONSTRACAO' },
+    links: {},
     caseStudy: {
       overview:
         'Sistema de separação automatizada desenvolvido durante a formação técnica no SENAI, integrando automação industrial e uma camada de software para visualização do processo.',
       context:
-        'Projeto de conclusão do curso técnico, com bancada montada pela equipe: acionamentos, sensoriamento, programação do CLP, IHM e uma interface web de acompanhamento.',
+        'Projeto de conclusão do curso no SENAI, com bancada montada pela equipe: acionamentos, sensoriamento, programação do CLP, IHM e uma interface web de acompanhamento.',
       problem:
         'Além de automatizar a separação, o desafio era tornar o processo visível fora do painel: quem não está na frente da IHM não enxerga o que está acontecendo na linha.',
       objective:
@@ -350,6 +503,7 @@ export const projects: Project[] = [
     categories: ['Front-end', 'Acadêmico'],
     tech: ['HTML', 'CSS', 'JavaScript'],
     visual: 'tabela',
+    draft: true,
     links: { code: 'INSERIR_LINK_DO_REPOSITORIO', demo: 'INSERIR_LINK_DA_DEMONSTRACAO' },
     caseStudy: {
       overview:
@@ -409,6 +563,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** O que aparece na página: só o que está pronto para ser visto. */
+export const projects = allProjects.filter((project) => !project.draft);
 
 /** Categorias exibidas nos filtros, na ordem desejada. Só aparecem as que têm projeto. */
 export const categoryOrder = [

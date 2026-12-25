@@ -72,7 +72,7 @@ Todo o conteúdo fica em `src/data/`, separado dos componentes visuais. **Nenhum
 
 Tudo que começa com `INSERIR_` ainda não foi preenchido. A página trata esses valores de forma inteligente:
 
-- botões de links não configurados aparecem **desabilitados**, em vez de levar a um endereço quebrado;
+- botões de redes não configuradas aparecem **desabilitados**, e os de projeto sem link não aparecem;
 - o e-mail pendente aparece destacado em âmbar;
 - o telefone só aparece se for preenchido.
 
@@ -102,8 +102,8 @@ Campos que merecem atenção:
 - `status`: `'concluido' | 'em-desenvolvimento' | 'prototipo'` — controla o sinalizador do card.
 - `categories`: usadas nos filtros. Só aparecem os filtros que têm ao menos um projeto.
 - `visual`: ilustração gerada em SVG (`'fluxo-industrial' | 'terminal' | 'navegador' | 'formulario' | 'tabela'`).
-- `image`: opcional. Coloque um print em `public/` e informe o caminho (ex.: `'/vagaradar.png'`). Se a imagem falhar ao carregar, o desenho SVG entra no lugar automaticamente.
-- `draft: true`: exibe o aviso "Conteúdo a revisar" no card e no modal.
+- `image`: opcional. Coloque um print em `public/` e informe o caminho com a base do site (ex.: `` `${import.meta.env.BASE_URL}vagaradar.jpg` ``). Se a imagem falhar ao carregar, o desenho SVG entra no lugar automaticamente.
+- `draft: true`: guarda o projeto no arquivo, mas tira da página.
 - `caseStudy`: o estudo de caso exibido no modal de detalhes.
 
 Para **remover** um projeto, basta apagar o objeto do array.
@@ -112,9 +112,7 @@ Para **remover** um projeto, basta apagar o objeto do array.
 
 ## Como substituir o currículo
 
-Substitua o arquivo `public/Felipe_Santos_Curriculo.pdf` pelo currículo real, **mantendo o mesmo nome**. O arquivo que está lá hoje é apenas um marcador.
-
-Se preferir outro nome, atualize também o campo `resumePath` em `src/data/site.ts`.
+Substitua `public/Felipe_Santos_Curriculo.pdf` pelo currículo real e preencha `resumePath` em `src/data/site.ts`. O arquivo que está lá hoje é apenas um marcador, por isso o campo está vazio e o botão não aparece.
 
 ---
 
@@ -146,7 +144,7 @@ A página nunca depende dessa chamada: se a API falhar, estiver fora do ar ou at
 
 A saída é estática (`dist/`), então qualquer uma das opções abaixo serve.
 
-### Vercel (recomendado)
+### Vercel
 
 1. Suba o projeto para um repositório no GitHub.
 2. Em [vercel.com](https://vercel.com), importe o repositório.
@@ -158,13 +156,13 @@ A saída é estática (`dist/`), então qualquer uma das opções abaixo serve.
 1. Importe o repositório em [netlify.com](https://netlify.com).
 2. O `netlify.toml` já traz o comando de build, a pasta publicada e o redirecionamento de rotas.
 
-### GitHub Pages
+### GitHub Pages (em uso)
 
-1. Em `vite.config.ts`, troque `base: '/'` por `base: '/nome-do-repositorio/'`.
-2. Rode `npm run build` e publique o conteúdo de `dist/` na branch configurada para o Pages.
-3. O arquivo `public/404.html` cobre o redirecionamento de endereços inexistentes.
+Cada push na `main` dispara `.github/workflows/pages.yml`, que gera o build e publica em <https://felipe-santos-dev.github.io/meu-portifolio/>.
 
-Depois de publicar, volte em `index.html` e em `src/data/site.ts` e substitua `INSERIR_URL_DO_SITE` pela URL final — isso vale para a URL canônica e para o compartilhamento no LinkedIn.
+Em **Settings → Pages**, a origem precisa ser **GitHub Actions**. Com "Deploy from a branch", o GitHub serve o código-fonte sem build e a página abre em branco.
+
+Se o repositório mudar de nome, atualize `base` em `vite.config.ts`, os caminhos de `public/404.html` e as URLs de `index.html` e `src/data/site.ts`. Para publicar na Vercel ou na Netlify, use `base: '/'`.
 
 ---
 

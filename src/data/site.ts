@@ -18,27 +18,30 @@ export const site = {
   location: 'Região de Araraquara, São Paulo',
 
   intro:
-    'Estudante de Engenharia de Software na FIAP, com formação técnica pelo SENAI e experiência profissional em elétrica e automação industrial. Desenvolvo aplicações back-end com Java, Spring Boot, Node.js, Python e bancos de dados, e uso a vivência de chão de fábrica para conectar software, automação e problemas reais de produção.',
+    'Estudante de Engenharia de Software na FIAP e técnico em Automação Industrial, com experiência profissional em elétrica e automação na indústria. Desenvolvo aplicações back-end com Java, Spring Boot, Node.js, Python e bancos de dados, e uso a vivência de chão de fábrica para conectar software, automação e problemas reais de produção.',
 
   differentiator: 'Software + experiência industrial + capacidade de resolver problemas reais.',
 
   // ---- Contato -----------------------------------------------------------
-  email: 'INSERIR_EMAIL_PROFISSIONAL',
+  email: 'fs304570@gmail.com',
   phone: 'INSERIR_TELEFONE', // opcional: se ficar como placeholder, não aparece na página
-  linkedin: 'INSERIR_LINK_DO_LINKEDIN',
-  github: 'INSERIR_LINK_DO_GITHUB',
-  githubUser: 'INSERIR_USUARIO_DO_GITHUB', // só o usuário, sem URL. Usado na integração com a API.
+  linkedin: 'https://www.linkedin.com/in/felipe-santos-devv/',
+  github: 'https://github.com/felipe-santos-dev',
+  // Vazio = usa a lista de repos.ts, com descrição própria. Preencha com o usuário (sem URL)
+  // para listar os repositórios direto da API do GitHub.
+  githubUser: '',
 
   // ---- Arquivos ----------------------------------------------------------
-  resumePath: '/Felipe_Santos_Curriculo.pdf',
+  // Vazio = o botão de currículo não aparece. Quando o PDF real estiver em public/, use:
+  // `${import.meta.env.BASE_URL}Felipe_Santos_Curriculo.pdf`
+  resumePath: '',
   photo: '', // ex.: '/foto-felipe.jpg'. Vazio = usa o monograma desenhado.
 
   // ---- Formação (campos editáveis) --------------------------------------
-  currentTerm: 'INSERIR_SEMESTRE_ATUAL', // ex.: '2º semestre'
   expectedGraduation: '2029',
 
   // ---- SEO ---------------------------------------------------------------
-  siteUrl: 'INSERIR_URL_DO_SITE', // ex.: 'https://felipesantos.vercel.app'
+  siteUrl: 'https://felipe-santos-dev.github.io/meu-portifolio/',
 } as const;
 
 export const navItems = [
@@ -53,7 +56,7 @@ export const navItems = [
 
 export const highlights = [
   { label: 'Engenharia de Software', value: 'FIAP · em andamento' },
-  { label: 'Técnico SENAI', value: 'Eletroeletrônica · concluído' },
+  { label: 'Técnico', value: 'Automação Industrial · concluído' },
   { label: 'Experiência industrial', value: 'Elétrica e automação' },
   { label: 'Objetivo', value: 'Estágio ou vaga júnior' },
 ];

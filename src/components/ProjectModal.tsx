@@ -176,43 +176,39 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             <List items={caseStudy.results} />
           </Block>
 
-          <Block title="Aprendizados">
-            <List items={caseStudy.learnings} />
-          </Block>
+          {caseStudy.learnings.length > 0 && (
+            <Block title="Aprendizados">
+              <List items={caseStudy.learnings} />
+            </Block>
+          )}
 
-          <Block title="Melhorias futuras">
-            <List items={caseStudy.nextSteps} />
-          </Block>
+          {caseStudy.nextSteps.length > 0 && (
+            <Block title="Melhorias futuras">
+              <List items={caseStudy.nextSteps} />
+            </Block>
+          )}
 
-          <div className="flex flex-wrap gap-3 border-t border-line pt-6">
-            {hasCode ? (
-              <LinkButton href={project.links.code} target="_blank" rel="noreferrer noopener">
-                <Code2 aria-hidden="true" className="h-4 w-4" />
-                Ver código
-              </LinkButton>
-            ) : (
-              <Button disabled title="Repositório ainda não publicado">
-                <Code2 aria-hidden="true" className="h-4 w-4" />
-                Ver código
-              </Button>
-            )}
-            {hasDemo ? (
-              <LinkButton
-                variant="outline"
-                href={project.links.demo}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                Ver demonstração
-              </LinkButton>
-            ) : (
-              <Button variant="outline" disabled title="Demonstração ainda não publicada">
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                Ver demonstração
-              </Button>
-            )}
-          </div>
+          {(hasCode || hasDemo) && (
+            <div className="flex flex-wrap gap-3 border-t border-line pt-6">
+              {hasCode && (
+                <LinkButton href={project.links.code} target="_blank" rel="noreferrer noopener">
+                  <Code2 aria-hidden="true" className="h-4 w-4" />
+                  Ver código
+                </LinkButton>
+              )}
+              {hasDemo && (
+                <LinkButton
+                  variant="outline"
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  Ver demonstração
+                </LinkButton>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

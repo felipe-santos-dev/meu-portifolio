@@ -6,6 +6,7 @@ import { SignalFlow } from '@/components/SignalFlow';
 export function Hero() {
   const hasGithub = !isPlaceholder(site.github);
   const hasLinkedin = !isPlaceholder(site.linkedin);
+  const hasResume = !isPlaceholder(site.resumePath);
 
   return (
     <section id="inicio" className="container-page scroll-mt-24 pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
@@ -35,15 +36,17 @@ export function Hero() {
               Ver projetos
             </LinkButton>
 
-            <LinkButton
-              variant="outline"
-              href={site.resumePath}
-              download
-              aria-label="Baixar currículo em PDF"
-            >
-              <Download aria-hidden="true" className="h-4 w-4" />
-              Baixar currículo
-            </LinkButton>
+            {hasResume && (
+              <LinkButton
+                variant="outline"
+                href={site.resumePath}
+                download
+                aria-label="Baixar currículo em PDF"
+              >
+                <Download aria-hidden="true" className="h-4 w-4" />
+                Baixar currículo
+              </LinkButton>
+            )}
 
             {hasGithub ? (
               <LinkButton variant="outline" href={site.github} target="_blank" rel="noreferrer noopener">

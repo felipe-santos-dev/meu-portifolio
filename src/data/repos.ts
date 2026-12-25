@@ -2,37 +2,35 @@ import type { Repo } from '@/types';
 
 /* -------------------------------------------------------------------------
    REPOSITÓRIOS (lista local)
-   Usada quando a API do GitHub não responde ou quando o usuário ainda não
-   foi configurado em site.ts. A página nunca depende da API externa.
+   É a lista exibida enquanto "githubUser" estiver vazio em site.ts, e também
+   a reserva para quando a API do GitHub não responde.
+   Só entra aqui o que já está público.
 ------------------------------------------------------------------------- */
 
 export const repos: Repo[] = [
   {
-    name: 'vagaradar',
-    description: 'Agente em Node.js que busca, pontua e notifica vagas de estágio e júnior.',
-    tech: ['Node.js', 'GitHub Actions'],
-    status: 'Concluído',
-    code: 'INSERIR_LINK_DO_REPOSITORIO',
-  },
-  {
-    name: 'api-spring-boot',
-    description: 'API REST em camadas com Java e Spring Boot, validação e documentação OpenAPI.',
-    tech: ['Java', 'Spring Boot'],
+    name: 'PaperTwin',
+    description:
+      'Gêmeo digital web de uma máquina de papel, com simulador de processo, API em Node.js e cena 3D.',
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Three.js'],
     status: 'Em desenvolvimento',
-    code: 'INSERIR_LINK_DO_REPOSITORIO',
+    code: 'https://github.com/felipe-santos-dev/PaperTwin',
+    demo: 'https://felipe-santos-dev.github.io/PaperTwin/',
   },
   {
-    name: 'apr-digital',
-    description: 'Protótipo de Análise Preliminar de Risco digital, pensado para uso em campo.',
-    tech: ['JavaScript', 'HTML', 'CSS'],
-    status: 'Protótipo',
-    code: 'INSERIR_LINK_DO_REPOSITORIO',
-  },
-  {
-    name: 'bolao-da-copa',
-    description: 'Bolão com apuração automática de pontos e classificação em tempo real.',
-    tech: ['JavaScript', 'HTML', 'CSS'],
+    name: 'ElevOS',
+    description:
+      'Apoio ao diagnóstico de falhas em elevadores sem sensores, com motor de regras em Python e JavaScript.',
+    tech: ['React', 'JavaScript', 'Python'],
     status: 'Concluído',
-    code: 'INSERIR_LINK_DO_REPOSITORIO',
+    code: 'https://github.com/felipe-santos-dev/ElevOS',
+    demo: 'https://felipe-santos-dev.github.io/ElevOS/',
+  },
+  {
+    name: 'meu-portifolio',
+    description: 'O código desta página, publicado automaticamente pelo GitHub Actions.',
+    tech: ['TypeScript', 'React', 'Tailwind CSS'],
+    status: 'Público',
+    code: 'https://github.com/felipe-santos-dev/meu-portifolio',
   },
 ];
