@@ -36,7 +36,7 @@ export default function NotFound() {
         projetos, as tecnologias e o contato de {site.name}.
       </p>
 
-      <LinkButton href="/" className="mt-8">
+      <LinkButton href={import.meta.env.BASE_URL} className="mt-8">
         <Home aria-hidden="true" className="h-4 w-4" />
         Voltar ao início
       </LinkButton>
