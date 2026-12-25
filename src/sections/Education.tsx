@@ -12,7 +12,7 @@ export function Education() {
         title="Formação acadêmica e técnica"
       />
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {education.map((item) => {
           const Icon = item.status === 'em-andamento' ? GraduationCap : CheckCircle2;
           return (

@@ -15,7 +15,7 @@ export function About() {
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-5 text-[0.98rem] leading-relaxed text-muted">
           <p>
-            Sou estudante de Engenharia de Software na FIAP e técnico em eletroeletrônica pelo SENAI.
+            Sou estudante de Engenharia de Software na FIAP e técnico em Automação Industrial.
             No dia a dia atuo como eletricista industrial, em manutenção de equipamentos, painéis e
             sistemas de automação — ambiente em que uma falha mal diagnosticada para uma linha inteira.
           </p>
